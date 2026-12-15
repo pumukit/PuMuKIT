@@ -138,7 +138,18 @@
                     "PKSA-gs8r-6kz6-pp56",
                     "PKSA-gnn4-pxdg-q76m",
                     "PKSA-3ncz-km6v-5vjr",
-                    "PKSA-y93m-jgy6-r9ns"
+                    "PKSA-y93m-jgy6-r9ns",
+                    "PKSA-7hp8-6jmc-8rnm",
+                    "PKSA-xfg8-539h-2dnq",
+                    "PKSA-73fb-bh12-j3mr",
+                    "PKSA-4tv9-q4tx-dtbw",
+                    "PKSA-6qnp-f1m6-z5rd",
+                    "PKSA-dsd6-6541-26zs",
+                    "PKSA-4m8w-st5d-6d84",
+                    "PKSA-csyb-yc4p-mnbs",
+                    "PKSA-f7y1-63y2-26n7",
+                    "PKSA-b567-hr8h-6y87",
+                    "PKSA-f9j7-4qg7-xnh7"
                 ],
                 "ignore": [
                     "twig/twig"
