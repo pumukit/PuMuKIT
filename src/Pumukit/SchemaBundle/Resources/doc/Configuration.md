@@ -16,6 +16,7 @@ pumukit_schema:
     default_video_pic: /bundles/pumukitschema/images/video_none.jpg
     default_audio_hd_pic: /bundles/pumukitschema/images/audio_hd.svg
     default_audio_sd_pic: /bundles/pumukitschema/images/audio_sd.svg
+    default_document_pic: /bundles/pumukitschema/images/document_none.svg
     enable_add_user_as_person: true
     personal_scope_role_code: owner
     personal_scope_delete_owners: false
@@ -33,6 +34,7 @@ pumukit_schema:
 * `default_video_pic` Default video picture
 * `default_audio_hd_pic` Default audio HD picture
 * `default_audio_sd_pic` Default audio SD picture
+* `default_document_pic:` Default document picture
 * `enable_add_user_as_person` Add logged in User as Person to MultimediaObjects
 * `personal_scope_role_code` Role code related to Personal Scope User to use as EmbeddedPerson
 * `personal_scope_delete_owners` Allow Personal Scope users to delete other owners of Series and MultimediaObjects
