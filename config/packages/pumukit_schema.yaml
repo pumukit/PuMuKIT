@@ -199,6 +199,7 @@ services:
       $defaultVideoPic:    '%pumukitschema.default_video_pic%'
       $defaultAudioHDPic:  '%pumukitschema.default_audio_hd_pic%'
       $defaultAudioSDPic:  '%pumukitschema.default_audio_sd_pic%'
+      $defaultDocumentPic: '%pumukitschema.default_document_pic%'
 
   Pumukit\SchemaBundle\Services\StatsService:
     class: Pumukit\SchemaBundle\Services\StatsService

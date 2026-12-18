@@ -15,10 +15,11 @@ class PicService
     private $defaultVideoPic;
     private $defaultAudioHDPic;
     private $defaultAudioSDPic;
+    private $defaultDocumentPic;
     private $webDir;
     private $defaultPlaylistPic;
 
-    public function __construct($scheme, $host, $webDir = '', $defaultSeriesPic = '', $defaultPlaylistPic = '', $defaultVideoPic = '', $defaultAudioHDPic = '', $defaultAudioSDPic = '')
+    public function __construct($scheme, $host, $webDir = '', $defaultSeriesPic = '', $defaultPlaylistPic = '', $defaultVideoPic = '', $defaultAudioHDPic = '', $defaultAudioSDPic = '', $defaultDocumentPic = '')
     {
         $this->scheme = str_replace("'", '', $scheme);
         $this->host = str_replace("'", '', $host);
@@ -28,6 +29,7 @@ class PicService
         $this->defaultVideoPic = $defaultVideoPic;
         $this->defaultAudioHDPic = $defaultAudioHDPic;
         $this->defaultAudioSDPic = $defaultAudioSDPic;
+        $this->defaultDocumentPic = $defaultDocumentPic;
     }
 
     /**
@@ -37,7 +39,7 @@ class PicService
      * if none is found, returns the default
      * url pic for a given resource checking if
      * it is Series, MultimediaObject of type
-     * video or audio
+     * video or audio or document.
      *
      * @param MultimediaObject|Series $object   Object to get the url (using $object->getPics())
      * @param bool                    $absolute Returns absolute path
@@ -72,7 +74,7 @@ class PicService
     }
 
     /**
-     * Get the default url pic for a given resource checking if it is Series, MultimediaObject of type video or audio.
+     * Get the default url pic for a given resource checking if it is Series, MultimediaObject of type video or audio or document.
      *
      * @param mixed $object
      * @param mixed $absolute
@@ -88,7 +90,7 @@ class PicService
             return $this->getDefaultSeriesUrlPic($absolute);
         }
         if ($object instanceof MultimediaObject) {
-            return $this->getDefaultMultimediaObjectUrlPic($absolute, $object->isOnlyAudio(), $hd);
+            return $this->getDefaultMultimediaObjectUrlPic($absolute, $object->isOnlyAudio(), $hd, $object->isDocumentType());
         }
 
         return $this->getDefaultMultimediaObjectUrlPic($absolute, false, $hd);
@@ -142,12 +144,15 @@ class PicService
      * @param bool $audio    Video is only audio
      * @param bool $hd       Returns pic in HD
      * @param bool $absolute Returns absolute path
+     * @param bool $document Multimedia object is a document
      *
      * @return string
      */
-    public function getDefaultMultimediaObjectUrlPic($absolute = false, $audio = false, $hd = true)
+    public function getDefaultMultimediaObjectUrlPic($absolute = false, $audio = false, $hd = true, $document = false)
     {
-        if ($audio) {
+        if ($document && $this->defaultDocumentPic) {
+            $defaultPic = $this->defaultDocumentPic;
+        } elseif ($audio) {
             if ($hd) {
                 $defaultPic = $this->defaultAudioHDPic;
             } else {
@@ -199,7 +204,7 @@ class PicService
     }
 
     /**
-     * Get the default path pic for a given resource checking if it is Series, MultimediaObject of type video or audio.
+     * Get the default path pic for a given resource checking if it is Series, MultimediaObject of type video or audio or document.
      *
      * @param mixed $object
      * @param mixed $hd
@@ -210,7 +215,7 @@ class PicService
             return $this->getDefaultSeriesPathPic();
         }
         if ($object instanceof MultimediaObject) {
-            return $this->getDefaultMultimediaObjectPathPic($object->isOnlyAudio(), $hd);
+            return $this->getDefaultMultimediaObjectPathPic($object->isOnlyAudio(), $hd, $object->isDocumentType());
         }
 
         return $this->getDefaultMultimediaObjectPathPic(false, $hd);
@@ -227,14 +232,17 @@ class PicService
      * Returns the default path pic
      * according to hd parameter and in case of audio
      *
-     * @param bool $audio Video is only audio
-     * @param bool $hd    Returns pic in HD
+     * @param bool $audio    Video is only audio
+     * @param bool $hd       Returns pic in HD
+     * @param bool $document Multimedia object is a document
      *
      * @return string
      */
-    public function getDefaultMultimediaObjectPathPic($audio = false, $hd = true)
+    public function getDefaultMultimediaObjectPathPic($audio = false, $hd = true, $document = false)
     {
-        if ($audio) {
+        if ($document && $this->defaultDocumentPic) {
+            $defaultPic = $this->defaultDocumentPic;
+        } elseif ($audio) {
             if ($hd) {
                 $defaultPic = $this->defaultAudioHDPic;
             } else {
